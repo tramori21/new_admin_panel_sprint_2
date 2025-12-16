@@ -10,7 +10,7 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = []
+    dependencies = [('movies', '0000_create_content_schema')]
 
     operations = [
         migrations.CreateModel(
