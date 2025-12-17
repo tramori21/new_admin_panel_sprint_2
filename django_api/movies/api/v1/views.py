@@ -5,11 +5,10 @@ from django.http import JsonResponse
 from django.views.generic.detail import BaseDetailView
 from django.views.generic.list import BaseListView
 
-from movies.models import FilmWork
+from movies.models import FilmWork, PersonFilmWork
 
 
 class MoviesApiMixin:
-    model = FilmWork
     http_method_names = ['get']
 
     def get_queryset(self):
@@ -31,17 +30,17 @@ class MoviesApiMixin:
                 ),
                 actors=ArrayAgg(
                     'personfilmwork__person__full_name',
-                    filter=Q(personfilmwork__role='actor'),
+                    filter=Q(personfilmwork__role=PersonFilmWork.ACTOR),
                     distinct=True
                 ),
                 writers=ArrayAgg(
                     'personfilmwork__person__full_name',
-                    filter=Q(personfilmwork__role='writer'),
+                    filter=Q(personfilmwork__role=PersonFilmWork.WRITER),
                     distinct=True
                 ),
                 directors=ArrayAgg(
                     'personfilmwork__person__full_name',
-                    filter=Q(personfilmwork__role='director'),
+                    filter=Q(personfilmwork__role=PersonFilmWork.DIRECTOR),
                     distinct=True
                 ),
             )
@@ -63,7 +62,6 @@ class MoviesListApi(MoviesApiMixin, BaseListView):
                 queryset, self.paginate_by
             )
         except InvalidPage:
-            # Если запрошена страница, которой не существует — возвращаем пустой результат
             paginator = self.paginator_class(queryset, self.paginate_by)
             return {
                 "count": paginator.count,

@@ -56,10 +56,14 @@ class GenreFilmWork(models.Model):
 
 
 class PersonFilmWork(models.Model):
+    ACTOR = 'actor'
+    WRITER = 'writer'
+    DIRECTOR = 'director'
+
     ROLE_CHOICES = [
-        ('actor', 'Actor'),
-        ('writer', 'Writer'),
-        ('director', 'Director'),
+        (ACTOR, 'Actor'),
+        (WRITER, 'Writer'),
+        (DIRECTOR, 'Director'),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
